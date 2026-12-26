@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Persib AI Chatbot · Ruang Bobotoh</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#102344;font:15px/1.48 "Segoe UI",Arial,sans-serif}button,textarea{font:inherit;color:inherit}button{cursor:pointer;background:white;border:0;transition:background .16s,color .16s,transform .16s}button:hover{color:#134dd7;background:#eef4ff}button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e7ac21;outline-offset:3px}h1,h2,p{margin:0}nav{background:white;border-bottom:1px solid #dfe6f3}.bar,main{margin:auto;width:min(960px,calc(100% - 44px))}.bar,.logo,.actions,.row,.line,.eyebrow,.toggle,.links,.bubblehead,.pill,.tag{display:flex;align-items:center}.bar,.row,.line{justify-content:space-between}.bar{height:74px}.logo{font-weight:850;letter-spacing:-.7px;font-size:21px;gap:11px}.logo b{color:#1752e7}.actions,.links{gap:8px}.actions button,.links button,.pill{border:1px solid #d7e1f2;padding:9px 14px;border-radius:12px;font-weight:600;font-size:13px;gap:7px}.actions button:last-child{color:white;background:#124add;border-color:#124add}.actions button:last-child:hover,.send:hover{background:#002a99}main{padding-top:26px;padding-bottom:24px;display:flex;min-height:calc(100dvh - 75px);flex-direction:column;gap:19px}
+.hero{isolation:isolate;position:relative;overflow:hidden;color:#fff;background:linear-gradient(112deg,#061f76 4%,#0e46d1 56%,#3176ef);border-radius:24px;padding:34px 40px 38px}.hero svg{z-index:-1;position:absolute;bottom:0;right:0;height:100%;width:55%}.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:750;gap:10px}.eyebrow:before{content:"";width:25px;height:3px;background:#ffe060}
+h1{font-size:clamp(34px,4vw,46px);line-height:1.08;letter-spacing:-1.9px;margin:17px 0 12px;font-weight:800}h1 span{color:#ffdf5f}.hero p{color:#eef4ff;font-size:15px;max-width:410px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}.card{background:white;text-align:left;border:1px solid #dce4f2;padding:17px 19px;border-radius:18px;box-shadow:0 2px 3px #173e7f04}.card:hover{border-color:#9bb8ff;transform:translateY(-2px)}.tag{gap:10px;color:#2850a9;font-size:13px;font-weight:700}.tag svg{background:#eaf1ff;border-radius:11px;padding:8px;box-sizing:content-box}.card:nth-child(2) .tag{color:#865512}.card:nth-child(2) .tag svg{background:#fff5d5}.card:nth-child(3) .tag{color:#057465}.card:nth-child(3) .tag svg{background:#dbf8f1}.arrow{margin-left:auto;color:#526b92;font-size:18px}.card p{font-size:16px;color:#152a50;font-weight:600;line-height:1.42;margin-top:12px}h2{font-size:17px;letter-spacing:-.35px}.row>button{font-size:13px;font-weight:650;background:transparent;color:#2054bf}.chat{display:flex;flex-direction:column;gap:19px}.chat:empty{display:none}.chat>article{background:white;padding:19px 22px;max-width:90%;width:fit-content;border:1px solid #dce4f2;border-radius:5px 18px 18px;overflow-wrap:anywhere;white-space:pre-wrap}.chat>article.user{margin-left:auto;background:#114ad9;color:white;border:none;border-radius:18px 18px 5px;padding:12px 17px;max-height:190px;overflow:auto}.bubblehead{font-size:14px;font-weight:750;color:#124ad7;gap:8px;margin-bottom:10px}.links{flex-wrap:wrap;margin-top:15px}.links button{padding:7px 12px;color:#1d51ba}.source{font-size:13px;display:block;color:#2754ae;margin-top:11px;width:fit-content}#dock{position:sticky;bottom:0;margin-top:auto;padding:9px 0 10px;background:linear-gradient(transparent,#f3f6fc 13%)}.composer{padding:13px 16px;border:1px solid #c8d6ee;border-radius:21px;background:#fff;box-shadow:0 8px 20px #244b9010}.composer:focus-within{border-color:#5289fc}.toggle{gap:5px;flex-wrap:wrap}.toggle button{border-radius:10px;padding:6px 12px;font-size:13px;font-weight:650;color:#526785}.toggle button[aria-pressed=true]{background:#e8f0ff;color:#1143bc}.toggle #example{color:#1854d5;font-size:12px;margin-left:auto}.line{gap:10px;align-items:end;margin-top:7px}textarea{padding:6px;width:100%;border:none;outline:none!important;resize:none;font-size:16px;max-height:152px}textarea::placeholder{color:#697991}.send{width:44px;min-width:44px;height:44px;border-radius:15px;background:#124add;color:white;display:grid;place-items:center}.send:disabled{background:#dde7f7;color:#496282;cursor:default}.fine{font-size:12px;text-align:center;color:#586d8a;margin-top:10px}.fine span{display:inline-block;background:#0c9376;width:7px;height:7px;border-radius:50%;margin-right:6px}.fine button{font-size:12px;background:none;text-decoration:underline;color:#2854a3}
+dialog{border:0;border-radius:22px;width:min(510px,92vw);color:#142953;padding:24px;line-height:1.6}dialog::backdrop{background:#00164377}dialog p{margin:12px 0}dialog h2{font-size:20px}dialog button{padding:9px 12px;border-radius:9px;background:#edf3ff;font-weight:600;color:#174bc7}dialog .pick{display:block;text-align:left;margin:7px 0;width:100%}.chart{display:flex;gap:3px;overflow:hidden;border-radius:6px;margin:14px 0;height:10px}.chart i{min-width:3px}.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 13px;font-weight:600;font-size:13px}.legend span:before{display:inline-block;content:"";width:9px;height:9px;background:var(--c);border-radius:50%;margin-right:6px}
+details{padding:10px 0;font-size:14px;border-top:1px solid #dce4f2;max-height:360px;overflow:auto}summary{cursor:pointer;font-weight:600}details p{color:#506584;font-size:13px;padding:6px 0 0}.sub{font-size:13px;color:#515f7d;margin:8px 0 11px}.result{min-width:min(535px,70vw)}.result b{font-size:18px}.export{font-size:13px;font-weight:600;padding:8px 12px;background:#eaf1ff;color:#1a47b8;border-radius:9px}.error{font-size:13px;color:#a33126} [hidden]{display:none!important}
+@media(max-width:720px){.bar,main{width:calc(100% - 28px)}.bar{height:62px}.actions button{font-size:12px;padding:8px}.logo{font-size:17px;gap:6px}.logo svg{width:30px}.logo .wide{display:none}main{padding:16px 0 0;gap:15px;min-height:calc(100dvh - 62px)}.hero{padding:24px 19px 26px;border-radius:20px}.hero svg{width:68%;height:69%;right:-18%;opacity:.6;mask-image:linear-gradient(to right,transparent,#000 64%)}.hero p{max-width:65%;font-size:13px}.eyebrow{font-size:10px}h1{font-size:32px;letter-spacing:-1.4px}.cards{grid-template-columns:1fr;gap:8px}.card{position:relative;padding:10px 32px 10px 60px;border-radius:14px}.card{min-height:71px;display:block;width:100%}.tag svg{position:absolute;left:10px;top:calc(50% - 17px)}.tag{font-size:12px}.arrow{position:absolute;right:13px;top:calc(50% - 14px)}.card p{font-size:14px;margin-top:2px}.composer{padding:10px}.toggle button{font-size:12px;padding:6px 8px}.fine{font-size:11px}.chat>article{max-width:96%;padding:14px}.chat{gap:13px}.fine button{font-size:11px}.result{min-width:0}.send{min-width:39px;width:39px;height:39px}}
+</style>
+</head>
+<body>
+<nav><div class="bar">
+ <div class="logo"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#144ce0"/><g transform="rotate(-12 20 20)"><circle cx="20" cy="20" r="13.3" fill="white"/><path d="M20 13l7 5-3 8h-8l-3-8zM16 7h8l-4 4zM7 16l4 2-3 5zm26 0-4 2 3 5zM11 30l5-2 1 5zm18 0-5-2-1 5z" fill="#1144ce"/><path d="M20 10v5m-5 4-5-1m15 1 5-1M18 24l-3 6m7-6 3 6" stroke="#1144ce" stroke-width="1.4"/></g></svg><div>Persib <b>AI</b><span class="wide"> Chatbot</span></div></div>
+ <div class="actions"><button id="info">Panduan</button><button id="reset">+ Chat baru</button></div></div></nav>
+<main>
+<section class="hero" id="welcome">
+<svg viewBox="0 0 490 248" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs>
+ <linearGradient id="beam" x2="0.3" y2="1"><stop stop-color="#defaff" stop-opacity=".55"/><stop offset="1" stop-color="#b3eaff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="pitch" x2=".3" y2="1"><stop stop-color="#38cdf0"/><stop offset="1" stop-color="#2565eb"/></linearGradient>
+ <pattern id="dots" width="12" height="10" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r="1.3" fill="#fefdf8"/><circle cx="8" cy="7" r="1.2" fill="#80bfff"/></pattern>
+ <pattern id="lamps" width="8" height="8" patternUnits="userSpaceOnUse"><rect x="1" y="1" rx="1" width="6" height="6" fill="#fffbd8"/></pattern>
+ <g id="tower"><path d="M-2 0h4l5 105H-7z" fill="#06225b"/><g transform="rotate(-12)"><rect x="-34" y="-15" width="68" height="30" rx="3" fill="#081e56"/><rect x="-32" y="-12" width="64" height="24" fill="url(#lamps)"/></g></g>
+</defs>
+<circle cx="348" cy="163" r="143" fill="#559aff" opacity=".34"/><circle cx="348" cy="163" r="128" fill="none" stroke="#94cfff" opacity=".43"/>
+<path d="M24 196l88-61 42 12 39-35 23 12 62-42 40 24 28-12 65 29 39-30 67 15v135H24z" fill="#1347ba"/>
+<path d="M75 186l96-39 40-7 24 5 53-26 65 27 56-8 88-21v100H75z" fill="#08368e"/>
+<path d="M168 71l53-12 214 147-209 9zM374 45l62-10-62 184-240-32z" fill="url(#beam)"/>
+<use href="#tower" transform="translate(190 67) scale(.74)"/><use href="#tower" transform="translate(406 39) scale(1.04)"/>
+<path d="M77 158Q312 181 509 112L510 244H77z" fill="#061f62"/>
+<path d="M77 164Q312 187 509 118L510 187Q264 224 77 194z" fill="url(#dots)"/>
+<path d="M77 158Q312 181 509 112" fill="none" stroke="#aedfff" stroke-width="4"/>
+<path d="M77 181Q312 202 509 149" fill="none" stroke="#3472eb" stroke-width="5"/>
+<path d="M112 220Q241 192 510 190V266H112Z" fill="url(#pitch)"/>
+<g fill="none" stroke="#ccf2ff" stroke-width="1.8" opacity=".8"><path d="M135 220L516 194M324 207L401 258M435 200L476 219L510 217"/><ellipse cx="353" cy="226" rx="50" ry="11" transform="rotate(-3 353 226)"/></g>
+<path d="M53 191L275 254H0v-69z" fill="#071c59"/><path d="M76 186l160 54M65 192l137 44" stroke="#7bc6ff" stroke-width="2"/>
+<path d="M187 239l-41-126" stroke="#091a50" stroke-width="5"/><path d="M147 115q32-37 63-17t63-6l17 47q-33 21-64 7t-60 18Z" fill="#ffdd53"/><path d="M154 134q35-35 68-16t57-8" fill="none" stroke="#0d3ec2" stroke-width="13"/>
+</svg>
+<div class="eyebrow">RUANG BOBOTOH</div>
+<h1>Wilujeng sumping,<br><span>Bobotoh!</span></h1>
+<p>Tanya tentang Persib Bandung atau cari tahu sentimen di balik komentar para pendukung.</p>
+</section>
+<section id="start"><div class="row"><h2>Coba mulai dari sini</h2><button id="more">Semua topik ›</button></div>
+<div class="cards">
+<button class="card"><span class="tag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h6l3 2 3-2h6v14h-6l-3 2-3-2H3zM12 7v13"/></svg>Sejarah klub<span class="arrow">›</span></span><p>Kenapa hari jadi Persib berubah?</p></button>
+<button class="card"><span class="tag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>Jejak juara<span class="arrow">›</span></span><p>Bagaimana Persib juara Liga 1 2023/24?</p></button>
+<button class="card"><span class="tag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v15H8l-5 4zM8 10v4m4-8v8m4-6v6"/></svg>Sentimen Bobotoh<span class="arrow">›</span></span><p>Analisis tiga komentar tentang pertandingan.</p></button>
+</div></section>
+<section id="chat" class="chat" aria-live="polite" aria-label="Percakapan"></section>
+<div id="dock"><form class="composer" id="form">
+<div class="toggle"><button type="button" aria-pressed="true" id="ask">Tanya Persib</button><button type="button" aria-pressed="false" id="analyse">Analisis sentimen</button><button id="example" type="button" hidden>Isi contoh</button></div>
+<div class="line"><textarea rows="1" maxlength="15000" id="msg" aria-label="Tulis pesan" placeholder="Tulis pertanyaanmu tentang Persib…"></textarea><button type="submit" class="send" aria-label="Kirim" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
+<p class="error" role="alert" id="error"></p></form>
+<div class="fine"><span></span>Berjalan lokal · Proyek mahasiswa · Tanpa skor live <button id="topics">Topik</button></div></div>
+</main>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Tutup">×</button></div><div id="content"></div></dialog>
+<script>
+"use strict";
+const model=/*MODEL*/;
+const $=id=>document.getElementById(id), input=$('msg');
+const samples='Persib memang hebat dengan mental juaranya!\nPersib bermain di GBLA.\nPertahanan Persib buruk banget.';
+const sources={
+ profile:['STEKOM · Profil Persib Bandung','https://p2k.stekom.ac.id/ensiklopedia/Persib_Bandung'],
+ history:['detikJabar · Perubahan hari jadi Persib','https://www.detik.com/jabar/sepakbola/d-8292577/kisah-panjang-hari-jadi-persib-yang-akhirnya-disepakati'],
+ final14:['detikSport · Final ISL 2014','https://sport.detik.com/sepakbola/liga-indonesia/d-2742385/kalahkan-persipura-lewat-adu-penalti-persib-juara'],
+ final24:['ANTARA · Liga 1 2023/24','https://www.antaranews.com/berita/4552850/persib-juara-liga-1-2023-24-hingga-penggunaan-delapan-pemain-asing?page=all'],
+ coach:['I.League · Bojan Hodak dan dua gelar liga','https://www.ligaindonesiabaru.com/news/detail/bojan-hodak--sang-pelatih-terbaik-bri-liga-1-2024-25'],
+ venue:['ANTARA · Perayaan juara di GBLA','https://www.antaranews.com/berita/4873301/bojan-tak-sangka-bisa-bawa-persib-bandung-juara-dua-musim-beruntun'],
+ official:['Persib Bandung · Situs klub','https://persib.co.id/']
+};
+const topics=['Apa kepanjangan Persib?','Kapan Persib berdiri?','Apa itu BIVB?','Apa julukan Persib?','Siapa itu Bobotoh?','Apa itu GBLA?','Bagaimana hasil final ISL 2014?','Siapa lawan Persib di semifinal 2024?','Bagaimana hasil final Liga 1 2023/24?','Siapa pencetak gol leg pertama 2024?','Bagaimana Persib juara Liga 1 2024/25?','Siapa pelatih Persib musim 2023/24?'];
+let season='',isAnalysis=false,lastBatch=[];
+function answer(raw){
+ const q=raw.toLowerCase().replace(/[^a-z0-9/]+/g,' ').trim();
+ const res=(text,src=[],next=[])=>({text,src,next});
+ const unknown=()=>res('Arsip ini belum memuat jawaban untuk pertanyaan itu. Aku bisa membahas profil Persib, final 2014, dan gelar Liga 1 musim 2023/24 serta 2024/25.',[],[topics[0],topics[6],topics[8]]);
+ if(/^(hai|hallo|halo|hi|punten|sampurasun|assalamualaikum|pagi|malam|siang|hey)\b/.test(q)&&q.split(' ').length<=3)return res('Sampurasun! Mau bahas sejarah Persib, pertandingan, atau komentar Bobotoh?',[],[topics[1],topics[8],'Analisis komentar']);
+ if(/^(nuhun|makasih|terima kasih|hatur nuhun)/.test(q))return res('Sami-sami, Bobotoh!');
+ if(/^(bantuan|menu|help|topik|kamu bisa apa|apa saja)/.test(q))return res('Pilih satu topik atau buka menu Semua topik. Untuk menilai komentar, pilih Analisis sentimen.',[],[topics[1],topics[6],topics[8],'Analisis komentar']);
+ if(/\b(jadwal|sekarang|terkini|terbaru|nanti|besok|kemarin|live|klasemen|hari ini|musim ini|tadi|minggu ini|tiket|saat ini)\b/.test(q))return res('Aku tidak punya pembaruan langsung. Untuk jadwal, skuad, atau skor terkini, cek kanal resmi Persib. Kamu juga bisa menanyakan pertandingan yang ada di arsip.', ['official'],[topics[8]]);
+ if(/\b(persija|barcelona|madrid|arsenal|manchester|mu|liverpool|timnas|arema|persebaya|psis|ronaldo|messi|psm|chelsea)\b/.test(q))return unknown();
+ if(/hari jadi|sejarah|tanggal lahir|ulang tahun|berdiri|didirikan|dibentuk|lahir|terbentuk|1933|1919/.test(q)){
+  season='';return res('Persib menetapkan 5 Januari 1919 sebagai hari jadinya. Sebelumnya, Bobotoh merayakannya pada 14 Maret 1933. Perubahan itu diumumkan pada 2023 setelah penelusuran sejarah mengaitkan awal klub dengan berdirinya BIVB di Bandung.',['history','profile'],[topics[2],topics[3]]);
+ }
+ if(/bivb|cikal bakal/.test(q)){season='';return res('BIVB adalah singkatan dari Bandoeng Inlandsche Voetbal Bond. Organisasi sepak bola yang berdiri pada 5 Januari 1919 ini menjadi titik awal sejarah Persib.',['profile'],[topics[1]]);}
+ if(/julukan|pangeran biru|maung bandung itu|apa itu maung bandung/.test(q)){season='';return res('Dua julukan Persib adalah Maung Bandung dan Pangeran Biru. Sebutan untuk para pendukungnya adalah Bobotoh.',['profile'],[topics[4]]);}
+ if(/bobotoh|suporter|supporter|pendukung|fans|penggemar/.test(q)&&!/jumlah|berapa|analisis/.test(q)){season='';return res('Bobotoh adalah sebutan bagi pendukung Persib Bandung. Sementara itu, Maung Bandung dan Pangeran Biru merupakan julukan untuk timnya.',['profile'],[topics[3], 'Analisis komentar']);}
+ if(/gbla|markas|kandang|stadion/.test(q)&&!/final|leg |2014|2024|2025/.test(q)){season='';return res('GBLA adalah singkatan dari Gelora Bandung Lautan Api. Stadion di Kota Bandung ini merupakan salah satu kandang Persib. Di sana, tim menerima trofi Liga 1 2024/25 pada 24 Mei 2025.',['venue','profile'],[topics[10]]);}
+ if(/kepanjangan|singkatan|profil persib|asal persib|asalnya|dari mana|berasal|^persib( bandung)?$|^((siapa|apa) (itu )?persib( bandung)?( itu apa)?)$|persib itu apa/.test(q)){
+  season='';return res('Persib merupakan singkatan dari Persatuan Sepak Bola Indonesia Bandung. Klub sepak bola ini berasal dari Kota Bandung, Jawa Barat.',['profile'],[topics[1],topics[3],topics[4]]);
+ }
+ let year=q.match(/\b(?:19|20)\d{2}\b/g)||[];
+ if(year.some(y=>!['2014','2023','2024','2025'].includes(y))||/2025\/|2025 26/.test(q))return unknown();
+ let explicit=/2014|persipura|\bisl\b/.test(q)?'14':/2024[ /](20)?25|2025/.test(q)?'25':/2023[ /](20)?24|2024|madura|bali united/.test(q)?'24':'';
+ const s=explicit||season;
+ if(/\b(pelatih|pelatihnya|coach|bojan|melatih|arsitek)\b/.test(q)){
+  if(s==='14'||/asisten|kiper/.test(q))return unknown();
+  season=s;return res('Bojan Hodak melatih Persib saat meraih gelar Liga 1 dua musim beruntun, yaitu 2023/24 dan 2024/25.',['coach'],[topics[8],topics[10]]);
+ }
+ if(/pemain|punggung|top skor|top scorer|terbanyak|gaji|kapten|kartu|transfer|daftar|berapa kali|total|jumlah gelar|wasit|kiper|statistik|prediksi/.test(q))return unknown();
+ const game=/final|juara|gelar|trofi|skor|hasil|leg|lawan|musuh|gol|penalti|agregat|menang|kalah|pertandingan|madura|persipura|bali united|\blaga\b|tanding|mainnya|stadion|^di mana$|^dimana$|^kapan$|siapa yang cetak|^(dan |kalau |kalo |yang )?20(14|24|25)\b/;
+ if(!game.test(q))return unknown();
+ if(!s&&/^(kapan|di mana|dimana)$/.test(q))return unknown();
+ if(!s)return res('Musim atau pertandingan mana yang kamu maksud? Aku punya tiga catatan gelar berikut.',[],[topics[6],topics[8],topics[10]]);
+ season=s;
+ if(s==='14'){
+  if(/semifinal|pencetak|cetak gol|leg/.test(q))return unknown();
+  return res('Persib menjuarai ISL 2014 setelah mengalahkan Persipura Jayapura di Stadion Gelora Sriwijaya, Palembang, pada 7 November 2014. Setelah 120 menit skor masih 2–2. Persib menang adu penalti 5–3.',['final14'],[topics[8]]);
+ }
+ if(s==='25'){
+  if(/leg|semifinal|gol|skor|agregat|lawan/.test(q))return unknown();
+  return res('Persib mengunci gelar Liga 1 2024/25 pada pekan ke-31. Tim asuhan Bojan Hodak mengoleksi 64 poin dan unggul 10 poin dengan tiga laga tersisa. Pesaing terdekat hanya bisa menambah maksimal 9 poin.',['coach'],[topics[8],'Siapa pelatihnya?']);
+ }
+ if(/semifinal|semi final|bali united/.test(q))return res('Di semifinal Liga 1 2023/24, Persib bermain imbang 1–1 di kandang Bali United dan menang 3–0 di Bandung. Persib lolos ke final dengan agregat 4–1.',['final24'],[topics[8]]);
+ const leg1='Pada 26 Mei 2024 di Stadion Si Jalak Harupat, Persib menang 3–0 atas Madura United pada leg pertama final. Ciro Alves mencetak satu gol dan David da Silva dua gol.';
+ const leg2='Pada 31 Mei 2024 di Stadion Gelora Bangkalan, Persib menang 3–1 atas Madura United pada leg kedua final. Gol Persib dicetak David da Silva, Marc Klok, dan Beckham Putra.';
+ if(/pertama|leg ?1\b|leg i\b/.test(q))return res(leg1,['final24'],['Kalau leg kedua?','Siapa pelatihnya?']);
+ if(/kedua|leg ?2\b|leg ii\b/.test(q))return res(leg2,['final24'],['Berapa agregatnya?']);
+ if(/gol|cetak|stadion|di mana|dimana|kapan/.test(q))return res(leg1+'\n\n'+leg2,['final24'],['Siapa pelatihnya?']);
+ return res('Persib menjuarai Liga 1 2023/24 dengan mengalahkan Madura United di final Championship Series. Persib menang 3–0 pada leg pertama dan 3–1 pada leg kedua, sehingga agregatnya 6–1.',['final24'],['Siapa pencetak gol leg pertama?','Kalau leg kedua?','Siapa pelatihnya?']);
+}
+function classify(raw){
+ let cleaned=raw.toLowerCase().normalize('NFKC');
+ for(const [k,v] of Object.entries(model.emoji))cleaned=cleaned.replaceAll(k,' '+v+' ');
+ const words=cleaned.replace(/https?:\/\/\S+|@\w+/g,' ').replace(/([a-z])\1{2,}/g,'$1').match(/[a-z0-9]+/g)||[];
+ const tokens=[];
+ for(let t of words){
+  if(Object.hasOwn(model.slang,t))t=model.slang[t];
+  if(model.negations.includes(tokens.at(-1)))tokens[tokens.length-1]+='_'+t;else tokens.push(t);
+ }
+ const counts=new Map();
+ for(const w of [...tokens,...tokens.slice(1).map((t,i)=>tokens[i]+' '+t)])
+  if(Object.hasOwn(model.weights,w))counts.set(w,1+(counts.get(w)||0));
+ const features=Array.from(counts,([w,n])=>[w,n*model.weights[w][0]]);
+ if(!features.length)return {raw,label:'Belum dikenali',score:0,terms:'Kosakata tidak ditemukan pada data latih.',tokens};
+ const norm=Math.hypot(...features.map(f=>f[1]));
+ const scores=model.bias.map((b,j)=>features.reduce((a,[w,v])=>a+v/norm*model.weights[w][j+1],b));
+ const exp=scores.map(Math.exp), i=scores.indexOf(Math.max(...scores));
+ const score=exp[i]/exp.reduce((a,b)=>a+b);
+ const terms=features.map(([w,v])=>[w,v*model.weights[w][i+1]/norm]).filter(f=>f[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(f=>f[0]).join(', ');
+ return {raw,label:model.labels[i],score,terms:terms||'Tidak ada bobot positif',tokens};
+}
+function add(parent,tag,txt='',cls=''){
+ const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el;
+}
+function btn(parent,text,fn,cls=''){const b=add(parent,'button',text,cls);b.type='button';b.onclick=fn;return b}
+function bubble(user){
+ const el=add($('chat'),'article','',user?'user':'');
+ if(!user)add(el,'div','Persib AI','bubblehead');return el;
+}
+function renderResult(el,items){
+ const area=add(el,'div','','result');
+ const labels=['Positif','Netral','Negatif','Belum dikenali'],colors=['#07826e','#4272e5','#d24649','#7b879e'];
+ const counts=labels.map(label=>items.filter(x=>x.label===label).length);
+ const max=Math.max(...counts.slice(0,3)),winners=labels.slice(0,3).filter((k,i)=>counts[i]===max);
+ const title=items.length===1?items[0].label:!max?'Belum ada komentar yang dikenali':winners.length===1?winners[0]+' paling banyak di antara komentar terklasifikasi':'Sentimen terbanyak berimbang';
+ add(area,'b',title);
+ if(items.length>1){
+  const bar=add(area,'div','','chart'),legend=add(area,'div','','legend');
+  counts.forEach((v,i)=>{if(!v)return;const seg=add(bar,'i');seg.style.flex=v;seg.style.background=colors[i];const l=add(legend,'span',labels[i]+' '+v);l.style.setProperty('--c',colors[i])});
+ }
+ add(area,'p',items.length+' komentar · Skor menunjukkan keyakinan model. Cek ulang sarkasme dan opini campuran.','sub');
+ for(const item of items){
+  const d=add(area,'details');d.open=items.length===1;
+  const pct=item.score?' · '+(item.score*100).toFixed(1).replace('.',',')+'%':'';
+  add(d,'summary',item.label+pct+' — '+item.raw);
+  add(d,'p','Normalisasi → '+(item.tokens.join(' ')||'Tidak ada kata'));
+  add(d,'p',item.score?'Fitur pendukung → '+item.terms:item.terms);
+  if(item.score&&item.score<.55)add(d,'p','Skor rendah. Periksa label ini secara manual.');
+ }
+ btn(area,'Unduh hasil (.json)',()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='sentimen-persib.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ },'export');
+}
+function resize(){input.style.height='auto';input.style.height=(input.scrollHeight+2)+'px';document.querySelector('.send').disabled=!input.value.trim();$('error').textContent=''}
+function mode(val){
+ isAnalysis=val;$('ask').setAttribute('aria-pressed',!val);$('analyse').setAttribute('aria-pressed',val);
+ $('example').hidden=!val;input.placeholder=val?'Satu komentar per baris. Tekan tombol kirim untuk menganalisis.':'Tulis pertanyaanmu tentang Persib…';resize();
+}
+function send(raw,force=false){
+ let q=raw.trim();if(!q)return;
+ const prefix=/^(?:(?:tolong )?(?:analisis|analisa|klasifikasi|cek)(?: sentimen)?(?: komentar)?|sentimen)\s*[:\-]?\s*/i;
+ let batch=force||/^(analisis|analisa|cek sentimen|sentimen:|klasifikasi|tolong analisis)\b/i.test(q);
+ const filter=q.toLowerCase().match(/^(?:mana|tampilkan|pilih|lihat|cari|sebutkan|yang|berapa).*?\b(positif|negatif|netral)\b/);
+ if(lastBatch.length && filter && !q.includes('\n')){
+  const selected=lastBatch.filter(t=>t.label.toLowerCase()===filter[1]);
+  bubble(true).textContent=q; const e=bubble(false);
+  add(e,'p',selected.length+' dari '+lastBatch.length+' komentar terakhir berlabel '+filter[1]+'.');
+  if(selected.length)renderResult(e,selected);
+  input.value='';resize();window.scrollTo(0,document.body.scrollHeight);return;
+ }
+ if(!force&&batch)q=q.replace(prefix,'').trim();
+ if(batch&&!q){mode(true);input.value='';resize();input.focus();return}
+ if(!batch&&/^(bagaimana|apa|kapan|siapa|mengapa|dimana|di mana|berapa)\b/i.test(q)&&!/persib|liga|sepak bola|2014|2024|2025|pemain|pelatih|juara|stadion|skor|bobotoh|bivb|gbla|maung|pangeran|leg |gol|final|agregat|gelar|kamu bisa|madura|persipura|hasil|kandang|^kapan\??$/i.test(q)){
+  season='';
+ }
+ if(!batch&&!q.includes('?')&&!/^(siapa|kapan|apa|kenapa|bagaimana|gimana|berapa|mengapa|dimana|di mana|cerita|sebut|jelas|kalo|kalau)/i.test(q)&&/\b(kecewa|mantap|hebat|keren|buruk|bagus|bangga|jelek|parah|mantul|senang|kacau|payah|luar biasa|solid|lemah)\b/i.test(q))batch=true;
+ const lines=q.split(/\r?\n/).map(t=>t.trim()).filter(Boolean);
+ if(lines.length>100){$('error').textContent='Kirim maksimal 100 komentar sekaligus.';return}
+ $('start').hidden=$('welcome').hidden=true;
+ const user=bubble(true);user.textContent=raw.trim();
+ const el=bubble(false);
+ if(batch){lastBatch=lines.map(classify);renderResult(el,lastBatch);
+  if(lines.length>1){
+   const links=add(el,'div','','links');
+   for(const lab of ['positif','netral','negatif'])btn(links,'Lihat '+lab,()=>{mode(false);send('Tampilkan komentar '+lab)});
+  }
+ }
+ else if(/^(ringkas|ringkasan|rekap|sentimen dominan|hasil analisis)/i.test(q)&&lastBatch.length)renderResult(el,lastBatch);
+ else{
+  const result=answer(q);add(el,'p',result.text);
+  result.src.forEach(k=>{const a=add(el,'a','Sumber · '+sources[k][0],'source');a.href=sources[k][1];a.target='_blank';a.rel='noopener noreferrer'});
+  const links=add(el,'div','','links');
+  for(const t of result.next)btn(links,t,()=>{if(t==='Analisis komentar'){mode(true);input.focus()}else{mode(false);send(t)}});
+  btn(links,'Semua topik',showTopics);
+ }
+ input.value='';resize();
+ requestAnimationFrame(()=>{if(el.offsetHeight>window.innerHeight-$('dock').offsetHeight-80)el.scrollIntoView({block:'start'});else window.scrollTo(0,document.body.scrollHeight)});
+}
+function modal(title){
+ $('title').textContent=title;$('content').replaceChildren();$('modal').showModal();return $('content');
+}
+function showTopics(){
+ const box=modal('Topik yang tersedia');
+ topics.forEach(t=>btn(box,t,()=>{$('modal').close();mode(false);send(t)},'pick'));
+}
+$('close').onclick=()=>$('modal').close();
+$('topics').onclick=$('more').onclick=showTopics;
+$('info').onclick=()=>{
+ const box=modal('Cara menggunakan Persib AI');
+ add(box,'p','Tanya Persib membahas profil, sejarah, final ISL 2014, dan gelar Liga 1 2023/24 serta 2024/25. Coba tanyakan final 2024, lalu lanjutkan dengan “Siapa pelatihnya?”.');
+ add(box,'p','Pilih Analisis sentimen, tempel maksimal 100 komentar dengan satu komentar per baris, lalu klik panah. Buka setiap hasil untuk memeriksa kata yang memengaruhi prediksi.');
+ add(box,'p','Model TF-IDF dan regresi logistik dilatih dengan 180 komentar buatan. Model dapat keliru, terutama pada sarkasme, bahasa daerah, dan kalimat dengan dua opini. Skor model bukan ukuran akurasi.');
+ add(box,'p','Ini proyek mahasiswa independen. Pesan diproses di perangkat dan hilang saat halaman dimuat ulang. Tautan rujukan perlu internet.');
+ btn(box,'Lihat semua topik',()=>{$('modal').close();showTopics()});
+};
+$('reset').onclick=()=>{season='';lastBatch=[];$('chat').replaceChildren();$('welcome').hidden=$('start').hidden=false;input.value='';mode(false);window.scrollTo(0,0)};
+$('ask').onclick=()=>{mode(false);input.focus()};
+$('analyse').onclick=()=>{mode(true);input.focus()};
+$('example').onclick=()=>{input.value=samples;resize();input.focus()};
+document.querySelectorAll('.card').forEach((b,i)=>b.onclick=()=>{mode(i===2);send(i===2?samples:b.querySelector('p').textContent,i===2)});
+$('form').onsubmit=e=>{e.preventDefault();send(input.value,isAnalysis)};
+input.oninput=resize;input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey&&(!isAnalysis||e.ctrlKey||e.metaKey)){e.preventDefault();send(input.value,isAnalysis)}};
+resize();
+</script></body></html>

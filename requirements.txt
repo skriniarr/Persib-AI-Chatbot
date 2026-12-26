@@ -1,8 +1,1 @@
-streamlit
-numpy
-pandas
-scikit-learn
-joblib
-tensorflow
-openpyxl
-google-genai
+streamlit==1.69.0

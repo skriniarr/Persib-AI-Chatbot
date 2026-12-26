@@ -1,0 +1,19 @@
+Simulasi dengan 180 komentar latih dan 36 komentar uji buatan.
+Benar 33, salah 2, belum dikenali 1.
+Akurasi keseluruhan 91.67%. Baris tanpa fitur dihitung sebagai tidak benar.
+              precision    recall  f1-score   support
+
+     Negatif     0.9167    0.9167    0.9167        12
+      Netral     0.9167    0.9167    0.9167        12
+     Positif     1.0000    0.9167    0.9565        12
+
+   micro avg     0.9429    0.9167    0.9296        36
+   macro avg     0.9444    0.9167    0.9300        36
+weighted avg     0.9444    0.9167    0.9300        36
+
+Matriks kebingungan (baris aktual, kolom prediksi)
+['Negatif', 'Netral', 'Positif', 'Belum dikenali']
+[[11  0  0  1]
+ [ 1 11  0  0]
+ [ 0  1 11  0]
+ [ 0  0  0  0]]
